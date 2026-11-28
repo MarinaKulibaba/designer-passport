@@ -866,9 +866,9 @@ const VISIT_FORM='https://formspree.io/f/xvkarbyq';// e.g. 'https://formspree.io
     fd.append('device',dev+' · '+os+' · '+br+' · '+screen.width+'×'+screen.height);fd.append('came from',document.referrer||'direct / unknown');
     fd.append('site language',lang);fd.append('time on site',Math.round((Date.now()-t0)/1000)+' s');
     fd.append('did',[...acts].join('; ')||'only looked at the desk');fd.append('spreads seen',[...seen].join(', ')||'—');
-    try{if(!navigator.sendBeacon(VISIT_FORM,fd))fetch(VISIT_FORM,{method:'POST',body:fd,keepalive:true,headers:{Accept:'application/json'}});}catch(e){}};
+    try{fetch(VISIT_FORM,{method:'POST',body:fd,keepalive:true,mode:'cors',headers:{Accept:'application/json'}}).catch(()=>{});}catch(e){}};
   addEventListener('pagehide',send);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&Date.now()-t0>4000)send();});
-  setTimeout(send,90000);})();
+  setTimeout(send,45000);})();
 applyLang();render(cur);setCoverBack(cur);sideL.style.visibility='hidden';mobile(mi);setInert();applyMotion();
 if(deep>=0&&!matchMedia('(max-width:760px),(max-width:1100px) and (orientation:portrait)').matches)setTimeout(open,500);
 </script>
